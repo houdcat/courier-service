@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Restaurant - Orders</title>
+  <style>
+    body {font-family: Arial, sans-serif; padding:20px;}
+    .order {padding:8px;border:1px solid #ddd;margin:6px 0;border-radius:4px;}
+  </style>
+</head>
+<body>
+  <h1>Aktuální objednávky</h1>
+  <div id="orders">Načítám...</div>
+
+  <script>
+    const container = document.getElementById('orders');
+
+    function render(data) {
+      container.innerHTML = '';
+      const ids = Object.keys(data);
+      if (ids.length === 0) {
+        container.textContent = 'Žádné objednávky';
+        return;
+      }
+      ids.forEach(id => {
+        const el = document.createElement('div');
+        el.className = 'order';
+        el.innerHTML = '<strong>' + id + '</strong><br>' + data[id];
+        container.appendChild(el);
+      });
+    }
+
+    // initial load
+    fetch('/orders').then(r => r.json()).then(render).catch(e => {
+      container.textContent = 'Nelze načíst objednávky';
+    });
+
+    // websocket updates
+    const ws = new WebSocket('ws://' + location.host);
+    ws.onmessage = e => {
+      try {
+        const data = JSON.parse(e.data);
+        render(data);
+      } catch (err) { console.error(err); }
+    };
+  </script>
+</body>
+</html>

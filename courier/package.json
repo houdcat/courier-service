@@ -1,0 +1,13 @@
+{
+  "name": "courier",
+  "version": "1.0.0",
+  "description": "Courier server sending signed webhooks",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "create": "node create_order.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "restaurant",
+  "version": "1.0.0",
+  "description": "Restaurant server verifying signed webhooks and avoiding duplicates",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "ws": "^8.13.0"
+  }
+}
